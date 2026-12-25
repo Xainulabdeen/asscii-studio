@@ -54,3 +54,6 @@ app.*.map.json
 # The depth model and ONNX Runtime: download them, see README.
 /third_party/depth/*.onnx
 /third_party/onnxruntime/*.dll
+
+# Setup files built for sharing.
+/dist/

@@ -96,6 +96,17 @@ Needs the Windows app.
 
 Windows needs the Visual Studio "Desktop development with C++" tools and Developer Mode.
 
+### Setup file
+
+To give the app to someone else, build a release, then run Inno Setup 6 (<https://jrsoftware.org/isdl.php>):
+
+    ISCC.exe windows\packaging\installer.iss
+
+That makes `dist/ASCII-Studio-Setup-1.0.0.exe`. It installs for the current user, without an
+administrator password, on 64-bit Windows 10 or 11, and carries FFmpeg, the depth model and the
+Visual C++ runtime with it. It is not code-signed, so Windows SmartScreen warns when it is first run.
+For a new version, raise the number in `pubspec.yaml` and in `installer.iss`.
+
 ### FFmpeg
 
 Video on desktop uses the FFmpeg command-line tools in `third_party/ffmpeg/` (`ffmpeg.exe`,

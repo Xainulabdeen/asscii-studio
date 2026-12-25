@@ -45,6 +45,8 @@ class _StudioScreenState extends State<StudioScreen> {
     );
     final path = widget.openPath;
     if (path != null) studio.openPath(path);
+    // A screen handed its own controller (tests) leaves the engine to it.
+    if (widget.controller == null) studio.askEngine();
   }
 
   @override

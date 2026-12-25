@@ -116,6 +116,18 @@ install(FILES
   "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/depth/MODEL.txt"
   DESTINATION "${CMAKE_INSTALL_PREFIX}/depth" COMPONENT Runtime OPTIONAL)
 
+# Microsoft's C++ runtime, so the app starts on a PC that never had it.
+set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP TRUE)
+include(InstallRequiredSystemLibraries)
+install(FILES ${CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS}
+  DESTINATION "${CMAKE_INSTALL_PREFIX}" COMPONENT Runtime)
+
+# What the bundled parts are licensed under.
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/packaging/THIRD-PARTY-NOTICES.txt"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}" COMPONENT Runtime)
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/packaging/licenses"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}" COMPONENT Runtime)
+
 # The FFmpeg tools the app drives, kept beside the executable.
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/ffmpeg/"
   DESTINATION "${CMAKE_INSTALL_PREFIX}/ffmpeg" COMPONENT Runtime)

@@ -133,7 +133,7 @@ class StudioController extends ChangeNotifier {
   SavedFile? saved;
   String? message;
 
-  /// The encoder and thread count, detected when first needed.
+  /// The encoder and thread count, for the status bar.
   String engine = 'DETECTING ENGINE';
   bool _engineAsked = false;
 
@@ -516,7 +516,7 @@ class StudioController extends ChangeNotifier {
       );
     } else {
       final info = await probeVideo(path);
-      _askEngine();
+      askEngine();
       final length = project.short && info.duration > shortLimit
           ? shortLimit
           : info.duration;
@@ -872,7 +872,7 @@ class StudioController extends ChangeNotifier {
     if (resume) togglePlay();
   }
 
-  void _askEngine() {
+  void askEngine() {
     if (_engineAsked) return;
     _engineAsked = true;
     describeEngine().then((label) {
@@ -1283,7 +1283,7 @@ class StudioController extends ChangeNotifier {
     final token = _cancel = CancelToken();
     final session = _session;
     final p = project;
-    _askEngine();
+    askEngine();
     message = null;
     saved = null;
     progress = 0;
@@ -1445,7 +1445,7 @@ class StudioController extends ChangeNotifier {
     for (final clip in project.clips) {
       _loadThumbnails(clip);
     }
-    if (project.clips.any((c) => !c.isImage)) _askEngine();
+    if (project.clips.any((c) => !c.isImage)) askEngine();
     if (lost.isNotEmpty) {
       message = 'Missing and left out: ${lost.join(', ')}';
     }
