@@ -1,0 +1,21 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Computer
+      description: Windows version, processor and graphics card.
+  - type: input
+    attributes:
+      label: Footage
+      description: Format, size, frame rate and length of the video or picture, if it matters.
+  - type: input
+    attributes:
+      label: Style and app version

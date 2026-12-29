@@ -236,7 +236,7 @@ class OverlayComposer {
               (-d, -(d ~/ 2), 0xFF00E1FF, 256),
               (d, d ~/ 2, 0xFFFF2BC2, 256),
             ]);
-          case VideoStyle.ps2:
+          case VideoStyle.retro:
             _underlay(out, faces, [
               (d, d, 0xFF000000, 256),
               (d * 2, d * 2, 0xFF000000, 256),

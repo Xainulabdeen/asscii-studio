@@ -106,6 +106,19 @@ void main() {
     expect(jsonEncode(back.toJson()), jsonEncode(project.toJson()));
   });
 
+  test('a project saved with the old name of the retro style still opens', () {
+    final saved = jsonDecode(
+      jsonEncode(const Project(style: VideoStyle.retro).toJson()),
+    ) as Map<String, dynamic>;
+    saved['style'] = 'ps2';
+    saved['ps2'] = (saved.remove('retro') as Map<String, dynamic>)
+      ..['glow'] = 0.9;
+
+    final back = Project.fromJson(saved);
+    expect(back.style, VideoStyle.retro);
+    expect(back.retro.glow, 0.9);
+  });
+
   test('every add-on draws with its own characters, moving over time', () {
     for (final kind in AddonKind.values) {
       final grid = addonGrid(kind);

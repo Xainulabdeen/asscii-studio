@@ -4,7 +4,7 @@ import '../engine/ascii_settings.dart';
 import '../engine/comic.dart';
 import '../engine/cyber.dart';
 import '../engine/look.dart';
-import '../engine/ps2.dart';
+import '../engine/retro.dart';
 
 /// The edit itself: clips in order, one music track and the layers on top.
 /// Everything is immutable, so undo is just keeping earlier values.
@@ -12,11 +12,11 @@ import '../engine/ps2.dart';
 /// The look the whole edit is drawn in. Those not [ready] are still to come.
 enum VideoStyle {
   ascii('ASCII', 'Your footage typed out in characters'),
-  comic('SPIDER-VERSE', 'Sharp colour shapes, rim light, print dots'),
-  ps2('PS2', 'Low-poly shading and console colour'),
-  roblox('ROBLOX', 'Blocky toy world', ready: false),
+  comic('COMIC POP', 'Sharp colour shapes, rim light, print dots'),
+  retro('RETRO CONSOLE', 'Low-poly shading and console colour'),
+  blocks('TOY BLOCKS', 'Blocky toy world', ready: false),
   cyberpunk('CYBERPUNK', 'Neon colour, glow and glitch'),
-  claude('CLAUDE', 'Warm paper and clay', ready: false);
+  clay('PAPER CLAY', 'Warm paper and clay', ready: false);
 
   const VideoStyle(this.label, this.about, {this.ready = true});
 
@@ -648,7 +648,7 @@ class Project {
     this.settings = const AsciiSettings(),
     this.style = VideoStyle.ascii,
     this.comic = const ComicSettings(),
-    this.ps2 = const Ps2Settings(),
+    this.retro = const RetroSettings(),
     this.cyber = const CyberSettings(),
     this.aspect = Aspect.auto,
     this.resolution = 1280,
@@ -667,7 +667,7 @@ class Project {
   final ComicSettings comic;
 
   /// Choices for the console style.
-  final Ps2Settings ps2;
+  final RetroSettings retro;
 
   /// Choices for the neon style.
   final CyberSettings cyber;
@@ -675,7 +675,7 @@ class Project {
   /// What repaints the picture; null for ASCII, which types it out instead.
   LookSettings? get look => switch (style) {
     VideoStyle.comic => comic,
-    VideoStyle.ps2 => ps2,
+    VideoStyle.retro => retro,
     VideoStyle.cyberpunk => cyber,
     _ => null,
   };
@@ -799,7 +799,7 @@ class Project {
     AsciiSettings? settings,
     VideoStyle? style,
     ComicSettings? comic,
-    Ps2Settings? ps2,
+    RetroSettings? retro,
     CyberSettings? cyber,
     Aspect? aspect,
     int? resolution,
@@ -812,7 +812,7 @@ class Project {
     settings: settings ?? this.settings,
     style: style ?? this.style,
     comic: comic ?? this.comic,
-    ps2: ps2 ?? this.ps2,
+    retro: retro ?? this.retro,
     cyber: cyber ?? this.cyber,
     aspect: aspect ?? this.aspect,
     resolution: resolution ?? this.resolution,
@@ -828,7 +828,7 @@ class Project {
     'settings': settingsToJson(settings),
     'style': style.name,
     'comic': comic.toJson(),
-    'ps2': ps2.toJson(),
+    'retro': retro.toJson(),
     'cyber': cyber.toJson(),
     'aspect': aspect.name,
     'resolution': resolution,
@@ -850,13 +850,19 @@ class Project {
     ],
     settings: settingsFromJson(j['settings'] as Map<String, dynamic>),
     // Projects saved before there were styles are ASCII ones.
-    style: VideoStyle.values.byName(j['style'] as String? ?? 'ascii'),
+    // Projects saved by 1.0.0 call the retro style 'ps2'.
+    style: VideoStyle.values.byName(switch (j['style'] as String?) {
+      'ps2' => 'retro',
+      final name => name ?? 'ascii',
+    }),
     comic: j['comic'] == null
         ? const ComicSettings()
         : ComicSettings.fromJson(j['comic'] as Map<String, dynamic>),
-    ps2: j['ps2'] == null
-        ? const Ps2Settings()
-        : Ps2Settings.fromJson(j['ps2'] as Map<String, dynamic>),
+    retro: (j['retro'] ?? j['ps2']) == null
+        ? const RetroSettings()
+        : RetroSettings.fromJson(
+            (j['retro'] ?? j['ps2']) as Map<String, dynamic>,
+          ),
     cyber: j['cyber'] == null
         ? const CyberSettings()
         : CyberSettings.fromJson(j['cyber'] as Map<String, dynamic>),

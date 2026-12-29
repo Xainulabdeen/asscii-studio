@@ -12,7 +12,7 @@ import 'package:ascii_studio/engine/comic.dart';
 import 'package:ascii_studio/engine/cyber.dart';
 import 'package:ascii_studio/engine/depth.dart';
 import 'package:ascii_studio/engine/outlines.dart';
-import 'package:ascii_studio/engine/ps2.dart';
+import 'package:ascii_studio/engine/retro.dart';
 import 'package:ascii_studio/engine/tween.dart';
 import 'package:ascii_studio/media/addon_library_native.dart';
 import 'package:ascii_studio/media/depth_native.dart';
@@ -182,7 +182,7 @@ void main() {
   for (final style in [
     VideoStyle.ascii,
     VideoStyle.comic,
-    VideoStyle.ps2,
+    VideoStyle.retro,
     VideoStyle.cyberpunk,
   ]) {
     test('${style.name}: each kind of upload is exported without its backdrop',
@@ -508,10 +508,10 @@ void main() {
     expect(cover.where((c) => c > 127).length, (60 * 60) - (20 * 20));
   });
 
-  test('ps2: the export matches the preview, and every control tells',
+  test('retro: the export matches the preview, and every control tells',
       () async {
     final studio = await open(footage);
-    studio.chooseStyle(VideoStyle.ps2);
+    studio.chooseStyle(VideoStyle.retro);
     studio.edit((p) => p.copyWith(resolution: 854, fps: 24));
     studio.seek(Duration.zero);
     Future<Uint8List> preview() async {
@@ -527,12 +527,12 @@ void main() {
     expect(studio.rendered!.frames, 48, reason: '${studio.message}');
     final error = difference(shown, (await frameOf(studio, 0)).rgba);
     // ignore: avoid_print
-    print('PS2 preview error $error');
+    print('RETRO preview error $error');
     expect(error, lessThan(12));
 
-    const plain = Ps2Settings();
+    const plain = RetroSettings();
     for (final (name, next) in [
-      ('look', plain.copyWith(look: Ps2Look.night)),
+      ('look', plain.copyWith(look: RetroLook.night)),
       ('pixels', plain.copyWith(pixels: 1)),
       ('flat', plain.copyWith(flat: 0)),
       ('colour', plain.copyWith(colour: 0)),
@@ -541,22 +541,22 @@ void main() {
       ('soft', plain.copyWith(soft: 1)),
       ('scanlines', plain.copyWith(scanlines: 1)),
     ]) {
-      studio.updatePs2(plain);
+      studio.updateRetro(plain);
       shown = await preview();
-      studio.updatePs2(next);
+      studio.updateRetro(next);
       expect(difference(shown, await preview()), greaterThan(0.2),
           reason: name);
-      final kept = Ps2Settings.fromJson(next.toJson());
+      final kept = RetroSettings.fromJson(next.toJson());
       expect(kept.toJson(), next.toJson());
     }
     // A project saved before the polygon control still opens.
     final old = plain.toJson()..remove('poly');
-    expect(Ps2Settings.fromJson(old).poly, plain.poly);
+    expect(RetroSettings.fromJson(old).poly, plain.poly);
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('ps2: playback keeps going', () async {
+  test('retro: playback keeps going', () async {
     final studio = await open(footage);
-    studio.chooseStyle(VideoStyle.ps2);
+    studio.chooseStyle(VideoStyle.retro);
     var pictures = 0;
     Object? last;
     studio.addListener(() {
@@ -574,7 +574,7 @@ void main() {
     expect(studio.playing, isTrue, reason: '${studio.message}');
     // ignore: avoid_print
     print(
-      'PS2 PLAYBACK drew $pictures pictures and reached '
+      'RETRO PLAYBACK drew $pictures pictures and reached '
       '${studio.position.inMilliseconds} ms in 1500 ms',
     );
     expect(studio.position.inMilliseconds, inInclusiveRange(1000, 1900));

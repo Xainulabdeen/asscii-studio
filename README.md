@@ -1,10 +1,20 @@
 # ASCII Studio
 
-A small video editor that redraws footage in a style: ASCII art, a Spider-Verse comic look, a PS2
+A small video editor that redraws footage in a style: ASCII art, a comic book look, a retro console
 game look or a cyberpunk neon look. All processing happens on the device.
+
+Open source under the [MIT License](LICENSE). Contributions are welcome: start with
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 The desktop app is the main target: it styles frames on every spare CPU thread and encodes on the
 graphics card when it can.
+
+## Where this is going
+
+The aim is to build this, with everyone's contributions, into a complete AI video generator that uses
+as few tokens as possible and has all the AI skills it needs. That is not built yet: today ASCII
+Studio edits and restyles your own footage and pictures. If you want to help get there, open an
+issue with your idea.
 
 ## Styles
 
@@ -12,13 +22,13 @@ Adding the first video or picture asks which style the edit is for. Text and add
 that style, and it can be changed at any time from the Style tab.
 
 - **ASCII:** the footage typed out in characters.
-- **Spider-Verse:** each tone of the footage traced into flat, straight-edged shapes of colour, with
+- **Comic Pop:** each tone of the footage traced into flat, straight-edged shapes of colour, with
   shadows turning violet or blue and lights warm; halftone dots and hatching, ink lines, colour
   printed out of register and the odd glitch. "On twos", 12 held pictures a second as in hand
   animation, is a switch, off unless turned on. Around what
   stands in front: rim light in two colours, paper cut-outs and wedges, and loose pen strokes, over a
   simpler background. Five colour sets. The look around the subject needs depth; see Depth below.
-- **PS2:** low resolution, plain surfaces shaded in low-polygon facets, a warm matte colour grade and
+- **Retro Console:** low resolution, plain surfaces shaded in low-polygon facets, a warm matte colour grade and
   a little glow, with optional dithering and scan lines. Five looks. It restyles the footage's pixels;
   it does not turn people into 3D game characters, which would take an AI model.
 - **Cyberpunk:** flat neon colour, ink lines that turn to light in the dark, rim light and glow, red
@@ -26,10 +36,7 @@ that style, and it can be changed at any time from the Style tab.
   are held to black and the brightest lights to white. Five colour
   designs, optional motion trails and a negative switch. Flashes come at most once a second.
   Near and far are painted differently; see Depth below.
-- **Roblox, Claude:** listed as coming soon; not built.
-
-The style names other than ASCII and Cyberpunk are other companies' trademarks. Rename them before
-publishing the app.
+- **Toy Blocks, Paper Clay:** listed as coming soon; not built.
 
 ## Smooth video
 
@@ -43,10 +50,10 @@ Playback draws several frames ahead on their own threads.
 
 ## Depth
 
-The Spider-Verse and Cyberpunk styles read how near everything in the picture is, on this computer,
+The Comic Pop and Cyberpunk styles read how near everything in the picture is, on this computer,
 to tell the main objects from the background:
 
-- **Spider-Verse:** what stands in front keeps its detail and colour and gets the rim light. The
+- **Comic Pop:** what stands in front keeps its detail and colour and gets the rim light. The
   background is traced into bigger, simpler shapes in the colour set's background colours, and the
   cut-outs, wedges and light beams stay behind the subject.
 - **Cyberpunk:** near things keep their colour, detail and ink; far things turn darker, cooler and
@@ -61,7 +68,7 @@ mirrors and very thin things can come out wrong. Uploaded add-ons are always tre
 
 It costs time. On an 8-core laptop without a graphics card for this, one picture takes about 0.2 s,
 and an export reads three at once. Only the footage's own pictures are read, not the ones made in
-between. In a test build, 2 s of 720p at 60 fps in the Spider-Verse style took 15 s with depth and
+between. In a test build, 2 s of 720p at 60 fps in the Comic Pop style took 15 s with depth and
 6 s without. Playback does not wait for depth, so during fast movement the layers can trail by a few
 frames.
 Needs the Windows app.
@@ -91,6 +98,8 @@ Needs the Windows app.
 
 ## Run
 
+    powershell -ExecutionPolicy Bypass -File tool\get-binaries.ps1   # once: FFmpeg and the depth model
+    flutter pub get
     flutter run -d windows              # debug
     flutter build windows --release     # build/windows/x64/runner/Release/ascii_studio.exe
 
@@ -108,6 +117,8 @@ Visual C++ runtime with it. It is not code-signed, so Windows SmartScreen warns 
 For a new version, raise the number in `pubspec.yaml` and in `installer.iss`.
 
 ### FFmpeg
+
+`tool/get-binaries.ps1` fetches this and the depth model below. To do it by hand:
 
 Video on desktop uses the FFmpeg command-line tools in `third_party/ffmpeg/` (`ffmpeg.exe`,
 `ffprobe.exe` and their DLLs). They are not committed. Use an **LGPL shared** build, for example
@@ -153,13 +164,16 @@ is running beside them.
 
 - `lib/project/`: the edit (`project.dart`), add-on drawings, text and overlay building, and the
   frame walk shared by playback and export
-- `lib/engine/`: the ASCII, comic, PS2 and neon filters and compositing (pure Dart, shared by every platform)
+- `lib/engine/`: the ASCII, comic, retro and neon filters and compositing (pure Dart, shared by every platform)
 - `lib/media/`: FFmpeg decode, sound mixing and encode (`media_native.dart`), worker isolates,
   the add-on library, browser stand-ins (`*_web.dart`)
 - `lib/ui/`: timeline, preview, tool panels, micro-animations and design tokens
 - `lib/studio_controller.dart`: editor state and actions
 
 ## Licensing
+
+The code in this repository is under the [MIT License](LICENSE). The components it uses keep their
+own licences.
 
 FFmpeg is LGPL: ship its licence with the app and keep it as separate, replaceable files. H.264 and
 AAC carry patent terms that matter if you sell the app.

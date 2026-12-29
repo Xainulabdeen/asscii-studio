@@ -1,0 +1,31 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.4'
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      # desktop_render_test and styles_test need FFmpeg and time real playback,
+      # so contributors run those on their own computers.
+      - run: >-
+          flutter test -j 1
+          test/ascii_renderer_test.dart
+          test/editor_ui_test.dart
+          test/mp4_muxer_test.dart
+          test/project_test.dart
+          test/widget_test.dart
+      - run: flutter build windows --release

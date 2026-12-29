@@ -14,7 +14,7 @@ import 'engine/frame_composer.dart';
 import 'engine/glyph_rasterizer.dart';
 import 'engine/image_codec.dart';
 import 'engine/look.dart';
-import 'engine/ps2.dart';
+import 'engine/retro.dart';
 import 'engine/sticker.dart';
 import 'media/media.dart';
 import 'project/composer.dart';
@@ -300,8 +300,8 @@ class StudioController extends ChangeNotifier {
   void updateComic(ComicSettings settings) =>
       edit((p) => p.copyWith(comic: settings), merge: 'comic');
 
-  void updatePs2(Ps2Settings settings) =>
-      edit((p) => p.copyWith(ps2: settings), merge: 'ps2');
+  void updateRetro(RetroSettings settings) =>
+      edit((p) => p.copyWith(retro: settings), merge: 'retro');
 
   void updateCyber(CyberSettings settings) =>
       edit((p) => p.copyWith(cyber: settings), merge: 'cyber');
@@ -347,7 +347,7 @@ class StudioController extends ChangeNotifier {
         ),
         for (final (style, look) in <(VideoStyle, LookSettings)>[
           (VideoStyle.comic, p.comic),
-          (VideoStyle.ps2, p.ps2),
+          (VideoStyle.retro, p.retro),
           (VideoStyle.cyberpunk, p.cyber),
         ])
           style: paintedFrame(
@@ -1461,7 +1461,7 @@ class StudioController extends ChangeNotifier {
     project = Project(
       settings: project.settings,
       comic: project.comic,
-      ps2: project.ps2,
+      retro: project.retro,
       cyber: project.cyber,
     );
     pickingStyle = false;

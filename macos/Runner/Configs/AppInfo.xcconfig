@@ -11,4 +11,4 @@ PRODUCT_NAME = ascii_studio
 PRODUCT_BUNDLE_IDENTIFIER = com.asciistudio.asciiStudio
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.asciistudio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 ASCII Studio contributors. MIT License.

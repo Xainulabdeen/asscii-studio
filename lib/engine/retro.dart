@@ -7,7 +7,7 @@ import 'look.dart';
 
 /// The colour grades of the console look: what black, middle grey and white
 /// turn into, how strong colour is and how bright the middle sits.
-enum Ps2Look {
+enum RetroLook {
   noon(
     'NOON',
     [0xFF17120D, 0xFF5A4632, 0xFF8E7657, 0xFF66B4BC, 0xFFE9D9B0],
@@ -54,7 +54,7 @@ enum Ps2Look {
     gamma: 1.05,
   );
 
-  const Ps2Look(
+  const RetroLook(
     this.label,
     this.swatch, {
     required this.shadow,
@@ -76,9 +76,9 @@ enum Ps2Look {
 }
 
 /// Every choice about the console look. The amounts run from 0 to 1.
-class Ps2Settings implements LookSettings {
-  const Ps2Settings({
-    this.look = Ps2Look.noon,
+class RetroSettings implements LookSettings {
+  const RetroSettings({
+    this.look = RetroLook.noon,
     this.pixels = 0.35,
     this.flat = 0.6,
     this.poly = 0.7,
@@ -89,7 +89,7 @@ class Ps2Settings implements LookSettings {
     this.scanlines = 0,
   });
 
-  final Ps2Look look;
+  final RetroLook look;
 
   /// How chunky the picture is.
   final double pixels;
@@ -119,10 +119,10 @@ class Ps2Settings implements LookSettings {
   double swayAt(double beat) => 0;
 
   @override
-  Ps2Painter painter(int width, int height) => Ps2Painter(this, width, height);
+  RetroPainter painter(int width, int height) => RetroPainter(this, width, height);
 
-  Ps2Settings copyWith({
-    Ps2Look? look,
+  RetroSettings copyWith({
+    RetroLook? look,
     double? pixels,
     double? flat,
     double? poly,
@@ -131,7 +131,7 @@ class Ps2Settings implements LookSettings {
     double? glow,
     double? soft,
     double? scanlines,
-  }) => Ps2Settings(
+  }) => RetroSettings(
     look: look ?? this.look,
     pixels: pixels ?? this.pixels,
     flat: flat ?? this.flat,
@@ -155,14 +155,14 @@ class Ps2Settings implements LookSettings {
     'scanlines': scanlines,
   };
 
-  factory Ps2Settings.fromJson(Map<String, dynamic> j) {
+  factory RetroSettings.fromJson(Map<String, dynamic> j) {
     double amount(String key) => (j[key] as num).toDouble();
-    return Ps2Settings(
-      look: Ps2Look.values.byName(j['look'] as String),
+    return RetroSettings(
+      look: RetroLook.values.byName(j['look'] as String),
       pixels: amount('pixels'),
       flat: amount('flat'),
       // Projects saved before there was a polygon control have none.
-      poly: j['poly'] == null ? const Ps2Settings().poly : amount('poly'),
+      poly: j['poly'] == null ? const RetroSettings().poly : amount('poly'),
       colour: amount('colour'),
       dither: amount('dither'),
       glow: amount('glow'),
@@ -176,12 +176,12 @@ const _bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 /// Repaints pictures the way an early 3D console would have shown them: drawn
 /// small, shaded plainly and in facets, graded, bloomed and blown back up.
-class Ps2Painter implements Painter {
-  Ps2Painter(this.settings, this.width, this.height)
+class RetroPainter implements Painter {
+  RetroPainter(this.settings, this.width, this.height)
     : assert(width > 1 && height > 1);
 
   @override
-  final Ps2Settings settings;
+  final RetroSettings settings;
   @override
   final int width;
   @override

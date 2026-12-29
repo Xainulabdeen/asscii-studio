@@ -107,11 +107,11 @@ void main() {
     expect(studio.project.clips, hasLength(2));
 
     // A style still to come cannot be chosen.
-    await tester.tap(find.text('ROBLOX'), warnIfMissed: false);
+    await tester.tap(find.text('TOY BLOCKS'), warnIfMissed: false);
     await settle(tester);
     expect(studio.pickingStyle, isTrue);
 
-    await tester.tap(find.text('SPIDER-VERSE'));
+    await tester.tap(find.text('COMIC POP'));
     await settle(tester);
     expect(studio.project.style, VideoStyle.comic);
     expect(find.text('PICK A STYLE'), findsNothing);
@@ -119,7 +119,7 @@ void main() {
     await settle(tester);
     expect(find.text('PRINT DOTS'), findsOneWidget);
 
-    await tester.tap(find.text('SPIDER-VERSE  ·  CHANGE'));
+    await tester.tap(find.text('COMIC POP  ·  CHANGE'));
     await settle(tester);
     await press(tester, LogicalKeyboardKey.escape);
     expect(studio.pickingStyle, isFalse);
@@ -152,7 +152,7 @@ void main() {
     await settle(tester);
     expect(studio.project.clips, hasLength(2));
 
-    studio.chooseStyle(VideoStyle.ps2);
+    studio.chooseStyle(VideoStyle.retro);
     await settle(tester);
     await tester.tap(find.text('STYLE'));
     await settle(tester);

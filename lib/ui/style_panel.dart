@@ -5,7 +5,7 @@ import '../engine/ascii_renderer.dart';
 import '../engine/ascii_settings.dart';
 import '../engine/comic.dart';
 import '../engine/cyber.dart';
-import '../engine/ps2.dart';
+import '../engine/retro.dart';
 import '../media/media.dart';
 import '../project/project.dart';
 import '../studio_controller.dart';
@@ -90,7 +90,7 @@ class _StylePanelState extends State<StylePanel> {
 
     final look = switch (project.style) {
       VideoStyle.comic => _comic(studio),
-      VideoStyle.ps2 => _ps2(studio),
+      VideoStyle.retro => _retro(studio),
       VideoStyle.cyberpunk => _cyber(studio),
       _ => null,
     };
@@ -132,19 +132,19 @@ class _StylePanelState extends State<StylePanel> {
     );
   }
 
-  Widget _ps2(StudioController studio) {
-    final ps2 = studio.project.ps2;
+  Widget _retro(StudioController studio) {
+    final retro = studio.project.retro;
     Widget amount(
       String label,
       double value,
-      Ps2Settings Function(double) change,
+      RetroSettings Function(double) change,
     ) => LabelledSlider(
       label: label,
       value: value,
       min: 0,
       max: 1,
       text: '${(value * 100).round()}%',
-      onChanged: (v) => studio.updatePs2(change(v)),
+      onChanged: (v) => studio.updateRetro(change(v)),
     );
 
     return Padding(
@@ -164,28 +164,28 @@ class _StylePanelState extends State<StylePanel> {
               spacing: Tokens.space2,
               runSpacing: Tokens.space2,
               children: [
-                for (final look in Ps2Look.values)
+                for (final look in RetroLook.values)
                   SizedBox(
                     width: (box.maxWidth - Tokens.space2) / 2,
                     child: _PaletteTile(
                       label: look.label,
                       colours: look.swatch,
-                      selected: ps2.look == look,
-                      onTap: () => studio.updatePs2(ps2.copyWith(look: look)),
+                      selected: retro.look == look,
+                      onTap: () => studio.updateRetro(retro.copyWith(look: look)),
                     ),
                   ),
               ],
             ),
           ),
           const SizedBox(height: Tokens.space3),
-          amount('CHUNKY PIXELS', ps2.pixels, (v) => ps2.copyWith(pixels: v)),
-          amount('FLAT SHADING', ps2.flat, (v) => ps2.copyWith(flat: v)),
-          amount('LOW POLY', ps2.poly, (v) => ps2.copyWith(poly: v)),
-          amount('COLOUR GRADE', ps2.colour, (v) => ps2.copyWith(colour: v)),
-          amount('DITHER', ps2.dither, (v) => ps2.copyWith(dither: v)),
-          amount('GLOW', ps2.glow, (v) => ps2.copyWith(glow: v)),
-          amount('TV SOFTNESS', ps2.soft, (v) => ps2.copyWith(soft: v)),
-          amount('SCAN LINES', ps2.scanlines, (v) => ps2.copyWith(scanlines: v)),
+          amount('CHUNKY PIXELS', retro.pixels, (v) => retro.copyWith(pixels: v)),
+          amount('FLAT SHADING', retro.flat, (v) => retro.copyWith(flat: v)),
+          amount('LOW POLY', retro.poly, (v) => retro.copyWith(poly: v)),
+          amount('COLOUR GRADE', retro.colour, (v) => retro.copyWith(colour: v)),
+          amount('DITHER', retro.dither, (v) => retro.copyWith(dither: v)),
+          amount('GLOW', retro.glow, (v) => retro.copyWith(glow: v)),
+          amount('TV SOFTNESS', retro.soft, (v) => retro.copyWith(soft: v)),
+          amount('SCAN LINES', retro.scanlines, (v) => retro.copyWith(scanlines: v)),
         ],
       ),
     );
